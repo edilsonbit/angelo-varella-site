@@ -1,0 +1,56 @@
+/* Estilos só da página do curso (curso.html). O tema base vem de estilo.css. */
+
+/* ===== Topo com vídeo ===== */
+.c-hero { padding: 72px 0 96px; background: radial-gradient(900px 500px at 80% 10%, rgba(217,165,75,.16), transparent 70%), var(--bg); }
+.c-hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
+.c-hero h1 { font-size: clamp(38px, 5.2vw, 62px); }
+.c-hero .lead { margin-bottom: 28px; }
+.c-hero .checks { margin-bottom: 32px; max-width: 480px; }
+
+/* O vídeo do Instagram é vertical (9:16) */
+.reel { position: relative; aspect-ratio: 9 / 16; max-height: 640px; margin: 0 auto; border-radius: 22px; overflow: hidden; border: 1px solid #4a3a22; background: #000; box-shadow: 0 40px 90px -40px rgba(217,165,75,.45); }
+.reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ===== Para quem é ===== */
+.for-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.for-who .module h3 { font-size: 20px; }
+
+/* ===== O que você recebe ===== */
+.get { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.get div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 18px; text-align: center; }
+.get .ico { font-size: 26px; margin-bottom: 10px; }
+.get b { display: block; margin-bottom: 4px; }
+.get span { color: var(--muted); font-size: 14px; }
+
+/* ===== Professor ===== */
+.teacher { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+.teacher .photo { aspect-ratio: 4 / 5; border-radius: var(--radius); border: 1px solid var(--line); background: url("https://static-public.pages.hotmart.com/uploads/media/file/11041105/angelo_palco_record.jpg") 35% center / auto 110% no-repeat; } /* 110%: a foto original tem uma borda branca em cima e embaixo */
+
+/* ===== Garantia ===== */
+.guarantee { display: flex; gap: 28px; align-items: center; max-width: 760px; margin: 56px auto 0; padding: 28px 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.guarantee .seal { flex: none; width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; text-align: center; font-family: var(--serif); color: var(--gold-2); line-height: 1.05; }
+.guarantee .seal b { display: block; font-size: 30px; }
+.guarantee .seal span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.guarantee p { color: var(--muted); margin: 0; }
+
+/* ===== Chamada final ===== */
+.final { text-align: center; border-top: 1px solid var(--line); background: radial-gradient(800px 400px at 50% 120%, rgba(217,165,75,.18), transparent 70%), var(--bg); }
+.final .lead { margin: 0 auto 32px; }
+
+/* ===== Barra fixa de compra no celular ===== */
+.buy-bar { display: none; }
+
+@media (max-width: 860px) {
+  .c-hero { padding: 48px 0 72px; }
+  .c-hero .wrap, .teacher { grid-template-columns: 1fr; gap: 40px; }
+  .reel { max-height: 560px; }
+  .for-who { grid-template-columns: 1fr; }
+  .get { grid-template-columns: 1fr 1fr; }
+  .teacher .photo { aspect-ratio: 4 / 3; background-size: cover; }
+  .guarantee { flex-direction: column; text-align: center; }
+  body.curso { padding-bottom: 76px; }
+  .buy-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: rgba(15,13,11,.95); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+  .buy-bar .p { font-family: var(--serif); font-size: 22px; color: var(--gold-2); line-height: 1; }
+  .buy-bar .p small { display: block; font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .buy-bar .btn { padding: 12px 20px; }
+}

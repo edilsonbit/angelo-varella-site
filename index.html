@@ -8,146 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  /* ===== Tema: palco à meia-luz, dourado quente de jazz/soul ===== */
-  :root {
-    --bg: #0f0d0b;
-    --bg-2: #171410;
-    --card: #1e1a15;
-    --line: #2f2920;
-    --text: #f3ece1;
-    --muted: #b8ad9c;
-    --gold: #d9a54b;
-    --gold-2: #f0c472;
-    --radius: 14px;
-    --max: 1120px;
-    --serif: "Fraunces", Georgia, serif;
-    --sans: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--sans); }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  section { padding: 96px 0; }
-  .eyebrow { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0 0 16px; }
-  h2 { font-size: clamp(30px, 4vw, 44px); }
-  h3 { font-size: 22px; }
-  p { margin: 0 0 16px; }
-  .lead { color: var(--muted); font-size: 18px; max-width: 640px; }
-
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .15s, background .15s, border-color .15s; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-gold { background: var(--gold); color: #1a1208; }
-  .btn-gold:hover { background: var(--gold-2); }
-  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
-  .btn-ghost:hover { border-color: var(--gold); }
-
-  /* ===== Navegação ===== */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(15,13,11,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-family: var(--serif); font-size: 20px; font-weight: 700; text-decoration: none; }
-  .logo span { color: var(--gold); }
-  .menu { display: flex; gap: 28px; align-items: center; }
-  .menu a { text-decoration: none; color: var(--muted); font-size: 15px; }
-  .menu a:hover { color: var(--text); }
-  .menu .btn { padding: 9px 18px; font-size: 14px; color: #1a1208; }
-
-  /* ===== Topo ===== */
-  .hero { position: relative; min-height: 88vh; display: flex; align-items: flex-end; padding: 0; overflow: hidden; }
-  .hero-img { position: absolute; inset: 0; background: url("https://static-public.pages.hotmart.com/uploads/media/file/11041105/angelo_palco_record.jpg") center 30% / cover no-repeat; }
-  .hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,13,11,.25) 0%, rgba(15,13,11,.55) 45%, var(--bg) 100%), linear-gradient(90deg, rgba(15,13,11,.85) 0%, rgba(15,13,11,0) 70%); }
-  .hero .wrap { position: relative; padding-bottom: 88px; width: 100%; }
-  .hero h1 { font-size: clamp(48px, 8vw, 96px); margin-bottom: 12px; }
-  .hero .roles { font-size: clamp(17px, 2vw, 20px); color: var(--muted); margin-bottom: 32px; }
-  .hero .roles b { color: var(--gold-2); font-weight: 500; }
-  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-  /* ===== Sobre ===== */
-  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .fact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .fact strong { display: block; font-family: var(--serif); font-size: 30px; color: var(--gold-2); line-height: 1.1; margin-bottom: 6px; }
-  .fact span { color: var(--muted); font-size: 14px; }
-
-  /* ===== Música ===== */
-  .music { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .featured { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: center; margin: 40px 0 56px; }
-  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; }
-  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .songs { list-style: none; padding: 0; margin: 20px 0 0; }
-  .songs li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .songs li::before { content: "♪"; color: var(--gold); }
-  .grid-videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .vcard { text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .15s, transform .15s; }
-  .vcard:hover { border-color: var(--gold); transform: translateY(-2px); }
-  .vcard .thumb { position: relative; aspect-ratio: 16 / 9; background: #000 center / cover no-repeat; }
-  .vcard .thumb::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: rgba(217,165,75,.92); color: #1a1208; font-size: 18px; padding-left: 3px; }
-  .vcard .info { padding: 16px 18px 18px; }
-  .vcard .info b { display: block; font-weight: 600; }
-  .vcard .info span { color: var(--muted); font-size: 14px; }
-
-  /* ===== Eventos ===== */
-  .events { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 28px; }
-  .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--muted); }
-  .quote { font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); line-height: 1.3; border-left: 3px solid var(--gold); padding-left: 24px; color: var(--text); }
-
-  /* ===== Curso ===== */
-  .course { background: radial-gradient(1200px 500px at 50% -10%, rgba(217,165,75,.14), transparent 70%), var(--bg); border-top: 1px solid var(--line); }
-  .course-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
-  .course-head .lead { margin: 0 auto; }
-  .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
-  .module { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-  .module .n { font-family: var(--serif); color: var(--gold); font-size: 15px; margin-bottom: 10px; }
-  .module p { color: var(--muted); margin: 0; }
-  .method { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: linear-gradient(135deg, #2a2117, #1a1611); border: 1px solid #4a3a22; border-radius: var(--radius); padding: 40px; margin-bottom: 72px; }
-  .method .badge { display: inline-block; background: var(--gold); color: #1a1208; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
-  .checks { list-style: none; padding: 0; margin: 0; }
-  .checks li { position: relative; padding: 10px 0 10px 34px; border-bottom: 1px solid rgba(255,255,255,.06); }
-  .checks li:last-child { border-bottom: 0; }
-  .checks li::before { content: "✓"; position: absolute; left: 0; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: rgba(217,165,75,.18); color: var(--gold-2); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
-
-  .offer { max-width: 520px; margin: 0 auto; text-align: center; background: var(--card); border: 1px solid var(--gold); border-radius: 20px; padding: 44px 36px; box-shadow: 0 30px 80px -30px rgba(217,165,75,.35); }
-  .offer .price { font-family: var(--serif); font-size: 56px; font-weight: 700; color: var(--gold-2); line-height: 1; margin: 8px 0; }
-  .offer .install { color: var(--muted); margin-bottom: 28px; }
-  .offer .checks { text-align: left; margin-bottom: 32px; }
-  .offer .btn { width: 100%; justify-content: center; font-size: 17px; }
-  .offer small { display: block; color: var(--muted); margin-top: 14px; }
-
-  /* Rascunho: espaço para depoimentos reais — remover este bloco ou preencher antes de publicar */
-  .draft-note { max-width: 720px; margin: 72px auto 0; border: 2px dashed #6b5a3a; border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
-  .draft-note b { color: var(--gold-2); }
-
-  /* ===== FAQ ===== */
-  .faq { max-width: 760px; margin: 0 auto; }
-  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--gold); font-size: 22px; line-height: 1; }
-  details[open] summary::after { content: "−"; }
-  details p { color: var(--muted); margin: 12px 0 0; }
-
-  /* ===== Rodapé ===== */
-  footer { border-top: 1px solid var(--line); padding: 48px 0; }
-  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-  .social { display: flex; gap: 12px; }
-  .social a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14px; color: var(--muted); }
-  .social a:hover { border-color: var(--gold); color: var(--text); }
-  footer p { color: var(--muted); font-size: 14px; margin: 0; }
-
-  /* ===== Celular ===== */
-  @media (max-width: 860px) {
-    section { padding: 72px 0; }
-    .menu a:not(.btn) { display: none; }
-    .about, .featured, .events, .method { grid-template-columns: 1fr; gap: 32px; }
-    .modules, .grid-videos { grid-template-columns: 1fr; }
-    .method { padding: 28px; }
-    .hero { min-height: 80vh; }
-  }
-</style>
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 
@@ -159,7 +20,7 @@
       <a href="#musica">Música</a>
       <a href="#eventos">Eventos</a>
       <a href="#curso">Curso</a>
-      <a class="btn btn-gold" href="#oferta">Mobilidade Vocal</a>
+      <a class="btn btn-gold" href="curso.html">Mobilidade Vocal</a>
     </div>
   </div>
 </nav>
@@ -172,7 +33,7 @@
     <h1>Ângelo Varella</h1>
     <p class="roles"><b>Cantor</b>, <b>compositor</b>, <b>instrumentista</b> e <b>professor de canto</b>.<br>Do palco para a sua voz.</p>
     <div class="actions">
-      <a class="btn btn-gold" href="#curso">Conhecer o curso</a>
+      <a class="btn btn-gold" href="curso.html">Conhecer o curso</a>
       <a class="btn btn-ghost" href="#musica">Ouvir as músicas</a>
     </div>
   </div>
@@ -300,63 +161,12 @@
       </div>
     </div>
 
-    <div class="method">
-      <div>
-        <span class="badge">Diferencial exclusivo</span>
-        <h3 style="font-size:30px">Método de Ornamentos</h3>
-        <p style="color:var(--muted)">Desenvolvido pelo próprio Ângelo, une o desenvolvimento da técnica vocal à habilidade de executar os enfeites na voz, como melismas e vibratos, com naturalidade.</p>
+    <div style="text-align:center;margin-top:40px">
+      <p class="lead" style="margin:0 auto 24px">E o diferencial: o <strong>Método de Ornamentos</strong>, criado pelo Ângelo, para fazer os enfeites na voz com naturalidade.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-gold" href="curso.html">Conhecer o curso completo</a>
+        <a class="btn btn-ghost" href="curso.html#oferta">R$ 220 ou 12x de R$ 22,75</a>
       </div>
-      <ul class="checks">
-        <li>Aulas detalhadas para cada exercício de ornamentação</li>
-        <li>Partituras inclusas para estudo e leitura musical</li>
-        <li>Arquivos MP3 para treinar onde quiser, até no carro</li>
-      </ul>
-    </div>
-
-    <div class="offer" id="oferta">
-      <p class="eyebrow">Acesso completo</p>
-      <h3>Mobilidade Vocal</h3>
-      <div class="price">R$ 220</div>
-      <div class="install">pagamento único · ou 12x de R$ 22,75 no cartão</div>
-      <ul class="checks">
-        <li>Acesso vitalício a todas as videoaulas e bônus</li>
-        <li>Módulos práticos e o Método de Ornamentos</li>
-        <li>Garantia incondicional de 7 dias</li>
-      </ul>
-      <a class="btn btn-gold" href="https://pay.hotmart.com/P85460235W?off=350ix8mz&amp;hotfeature=51" target="_blank" rel="noopener">Quero minha vaga</a>
-      <small>Pagamento seguro pela Hotmart · acesso imediato após a confirmação</small>
-    </div>
-
-    <!-- RASCUNHO: preencher com depoimentos REAIS de alunos (nome + print/vídeo) ou apagar este bloco -->
-    <div class="draft-note">
-      <b>Espaço reservado para depoimentos</b><br>
-      Aqui entram 2 ou 3 depoimentos reais de alunos do Mobilidade Vocal.
-    </div>
-  </div>
-</section>
-
-<!-- ===== Perguntas ===== -->
-<section id="duvidas" style="padding-top:0">
-  <div class="wrap">
-    <div class="faq">
-      <p class="eyebrow" style="text-align:center">Dúvidas</p>
-      <h2 style="text-align:center;margin-bottom:32px">Perguntas frequentes</h2>
-      <details>
-        <summary>Preciso já saber cantar?</summary>
-        <p>Não. O curso foi pensado tanto para quem está começando do zero quanto para quem já canta e quer evoluir.</p>
-      </details>
-      <details>
-        <summary>Como são as aulas?</summary>
-        <p>São videoaulas diretas ao ponto, com partituras para estudo e arquivos MP3 para você treinar onde quiser.</p>
-      </details>
-      <details>
-        <summary>Por quanto tempo tenho acesso?</summary>
-        <p>O acesso é vitalício, incluindo as atualizações do curso.</p>
-      </details>
-      <details>
-        <summary>E se eu não gostar?</summary>
-        <p>Você tem 7 dias de garantia incondicional: se não for para você, recebe o valor de volta.</p>
-      </details>
     </div>
   </div>
 </section>
